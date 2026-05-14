@@ -1,0 +1,18 @@
+# action.yml
+name: Hash path
+description: Deterministically hashes file names, directory structure, and file contents
+
+inputs:
+  path:
+    required: true
+    description: Path to hash
+
+outputs:
+  hash:
+    description: SHA-256 hash
+
+runs:
+  using: docker
+  image: docker://ghcr.io/mspanc/dir-hash-action:latest
+  args:
+    - ${{ inputs.path }}
