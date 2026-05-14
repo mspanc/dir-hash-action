@@ -4,7 +4,8 @@ description: Deterministically hashes file names, directory structure, and file 
 
 inputs:
   path:
-    required: true
+    required: false
+    default: .
     description: Path to hash
 
 outputs:
@@ -13,6 +14,6 @@ outputs:
 
 runs:
   using: docker
-  image: docker://ghcr.io/mspanc/dir-hash-action:latest
+  image: docker://ghcr.io/your-org/hash-path-action:latest
   args:
     - ${{ inputs.path }}

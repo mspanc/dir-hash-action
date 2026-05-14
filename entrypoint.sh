@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-INPUT_PATH="${1:?Path is required}"
+INPUT_PATH="${1:-.}"
 
 cd "$GITHUB_WORKSPACE"
 
@@ -19,7 +19,8 @@ HASH="$(
     --numeric-owner \
     --mode='u=rwX,go=rX' \
     -cf - \
-    "$INPUT_PATH" \
+    --directory "$(dirname "$INPUT_PATH")" \
+    "$(basename "$INPUT_PATH")" \
   | sha256sum \
   | cut -d ' ' -f 1
 )"
